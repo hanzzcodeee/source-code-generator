@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Source Code Generator</title>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Elegant Black Background */
+        .elegant-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(30, 30, 30, 0.8) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(40, 40, 40, 0.6) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(20, 20, 20, 0.4) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a0a 0%, #000000 100%);
+        }
+
+        /* Subtle Grid Pattern */
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        /* Subtle Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float-particle 15s infinite linear;
+        }
+
+        @keyframes float-particle {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Subtle Glow Effects */
+        .glow-effect {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.1;
+            z-index: -1;
+            animation: glow-move 20s infinite alternate ease-in-out;
+        }
+
+        .glow-1 {
+            background: #00ffff;
+            top: -200px;
+            left: -200px;
+        }
+
+        .glow-2 {
+            background: #ff00ff;
+            bottom: -200px;
+            right: -200px;
+            animation-delay: -10s;
+        }
+
+        @keyframes glow-move {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.2); }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ffffff, #cccccc, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s infinite alternate;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)); }
+        }
+
+        /* Input Section */
+        .input-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-section:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        input[type="url"] {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="url"]:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        button {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.25));
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Result Section */
+        .result-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            display: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .result-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-section:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glowing Border Animation */
+        .glowing-border {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.2));
+            border-radius: 20px;
+            opacity: 0.3;
+            animation: glowing 3s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes glowing {
+            0% { filter: blur(5px) opacity(0.3); }
+            50% { filter: blur(10px) opacity(0.5); }
+            100% { filter: blur(5px) opacity(0.3); }
+        }
+
+        .result-header {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .result-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .result-meta span {
+            padding: 5px 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .result-content {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .code-output {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-all;
+            color: #e0e0e0;
+        }
+
+        .action-buttons {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .copy-button, .download-button {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .copy-button:hover, .download-button:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .copy-button.copied {
+            background: rgba(0, 255, 0, 0.2);
+            border-color: rgba(0, 255, 0, 0.4);
+            color: #90ee90;
+        }
+
+        .download-button.downloaded {
+            background: rgba(0, 100, 255, 0.2);
+            border-color: rgba(0, 100, 255, 0.4);
+            color: #87ceeb;
+        }
+
+        /* Reset Button */
+        .reset-button {
+            display: none;
+        }
+
+        .reset-button.active {
+            display: flex;
+        }
+
+        /* Copyright */
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Scrollbar Styling */
+        .result-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .result-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        .result-content::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        .result-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .input-group { flex-direction: column; }
+            .result-meta { flex-direction: column; gap: 10px; }
+            .action-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="elegant-bg"></div>
+    <div class="grid-pattern"></div>
+    <div class="particles" id="particles"></div>
+    <div class="glow-effect glow-1"></div>
+    <div class="glow-effect glow-2"></div>
+
+    <div class="container">
+        <h1><i class="fas fa-code"></i> Source Code Generator</h1>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <input type="url" id="urlInput" placeholder="Masukkan URL" required>
+                <button onclick="generateCode()">
+                    <i class="fas fa-cogs"></i> Generate Code
+                </button>
+            </div>
+            
+            <div class="input-group">
+                <button class="reset-button" id="resetButton" onclick="resetForm()">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+            
+            <div class="loading" id="loading">
+                <p style="margin-top: 10px; color: rgba(255, 255, 255, 0.7);">
+                    <i class="fas fa-spinner fa-spin"></i> Mengambil Code...
+                </p>
+            </div>
+        </div>
+
+        <div class="result-section" id="resultSection">
+            <div class="glowing-border"></div>
+            <div class="result-header">
+                <div class="result-meta">
+                    <span><i class="fas fa-info-circle"></i><span id="status">-</span></span>
+                </div>
+            </div>
+            <div class="result-content">
+                <div class="action-buttons">
+                    <button class="copy-button" onclick="copyCode()">
+                        <i class="far fa-copy"></i> Salin Code
+                    </button>
+                    <button class="download-button" onclick="downloadCode()">
+                        <i class="fas fa-download"></i> Download Code
+                    </button>
+                </div>
+                <pre class="code-output" id="codeOutput"></pre>
+            </div>
+        </div>
+        
+        <div class="copyright"></i>
+            Source Code Generator I Hanzzcodee
+        </div>
+    </div>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 4 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = Math.random() * 10 + 15 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Generate code function
+        async function generateCode() {
+            const urlInput = document.getElementById('urlInput');
+            const url = urlInput.value.trim();
+            
+            if (!url) {
+                alert('Masukkan URL terlebih dahulu!');
+                return;
+            }
+            
+            if (!url.startsWith('https://')) {
+                alert('URL wajib menggunakan https://');
+                return;
+            }
+            
+            const loading = document.getElementById('loading');
+            const resultSection = document.getElementById('resultSection');
+            const resetButton = document.getElementById('resetButton');
+            
+            loading.classList.add('active');
+            resultSection.classList.remove('active');
+            
+            try {
+                const response = await fetch(`https://api.resellergaming.my.id/tools/getcode?url=${encodeURIComponent(url)}`);
+                const data = await response.json();
+                
+                if (data.status) {
+                    document.getElementById('status').textContent = `Status: ${data.status ? 'Success' : 'Failed'}`;
+                    document.getElementById('codeOutput').textContent = data.result.html;
+                    
+                    loading.classList.remove('active');
+                    resultSection.classList.add('active');
+                    resetButton.classList.add('active');
+                } else {
+                    throw new Error('Failed to fetch code');
+                }
+            } catch (error) {
+                loading.classList.remove('active');
+                alert('Terjadi kesalahan saat mengambil kode. Silakan coba lagi.');
+                console.error('Error:', error);
+            }
+        }
+
+        // Reset form function
+        function resetForm() {
+            document.getElementById('urlInput').value = '';
+            document.getElementById('resultSection').classList.remove('active');
+            document.getElementById('resetButton').classList.remove('active');
+            document.getElementById('codeOutput').textContent = '';
+            document.getElementById('status').textContent = '-';
+        }
+
+        // Copy code function
+        function copyCode() {
+            const codeOutput = document.getElementById('codeOutput');
+            const copyButton = document.querySelector('.copy-button');
+            const copyIcon = copyButton.querySelector('i');
+            
+            navigator.clipboard.writeText(codeOutput.textContent).then(() => {
+                copyButton.innerHTML = '<i class="fas fa-check"></i> Tersalin!';
+                copyButton.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyButton.innerHTML = '<i class="far fa-copy"></i> Salin Kode';
+                    copyButton.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                alert('Gagal menyalin kode');
+            });
+        }
+
+        // Download code function
+        function downloadCode() {
+            const codeOutput = document.getElementById('codeOutput');
+            const downloadButton = document.querySelector('.download-button');
+            const codeContent = codeOutput.textContent;
+            
+            if (!codeContent) {
+                alert('Tidak ada kode untuk diunduh!');
+                return;
+            }
+            
+            // Create a Blob with the HTML content
+            const blob = new Blob([codeContent], { type: 'text/html' });
+            
+            // Create a temporary URL for the Blob
+            const url = URL.createObjectURL(blob);
+            
+            // Create a temporary anchor element to trigger the download
+            const a = document.createElement('a');
+            a.href = url;
+            
+            // Generate filename based on the URL input
+            const urlInput = document.getElementById('urlInput').value;
+            let filename = 'source_code.html';
+            
+            if (urlInput) {
+                try {
+                    const urlObj = new URL(urlInput);
+                    filename = `${urlObj.hostname.replace('www.', '')}_source_code.html`;
+                } catch (e) {
+                    // Use default filename if URL parsing fails
+                }
+            }
+            
+            a.download = filename;
+            
+            // Trigger the download
+            document.body.appendChild(a);
+            a.click();
+            
+            // Clean up
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 100);
+            
+            // Show feedback
+            downloadButton.innerHTML = '<i class="fas fa-check"></i> Terunduh!';
+            downloadButton.classList.add('downloaded');
+            
+            setTimeout(() => {
+                downloadButton.innerHTML = '<i class="fas fa-download"></i> Download HTML';
+                downloadButton.classList.remove('downloaded');
+            }, 2000);
+        }
+
+        // Initialize
+        createParticles();
+    </script>
+</body>
+</html>
